@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131b">
+  <title>Tobias Remmers | Portfolio</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { color-scheme: dark; --ink: #f5f6ef; --mint: #91e6cc }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; background: #09131b; color: var(--ink); font: 1rem/1.6 system-ui, sans-serif }
+    .page { min-height: inherit; position: relative; isolation: isolate; display: grid; align-content: space-between; gap: 5rem; padding: 2rem clamp(1.5rem, 8vw, 8rem) }
+    .sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+    .brand { display: flex; align-items: center; gap: .75rem; font-weight: 650 }
+    .mark { width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid #91e6cc80; border-radius: .4rem; color: var(--mint); font: 700 .8rem ui-monospace, monospace }
+    .eyebrow, footer { font: 700 .75rem/1.5 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--mint) }
+    h1 { margin: .14em 0 .23em; font-size: clamp(3.65rem, 12vw, 8.5rem); line-height: .87; letter-spacing: -.08em }
+    h1 em { font: italic 1.01em/.89 Georgia, serif; letter-spacing: -.06em }
+    .subtitle { color: #ccdce2; max-width: 35ch; font-size: clamp(1rem, 2vw, 1.2rem) }
+    .profile-link { display: inline-flex; align-items: center; gap: .65rem; margin-top: .65rem; padding: .6rem 1rem; border: 1px solid #91e6cc80; border-radius: 2rem; color: var(--mint); font-weight: 650; text-decoration: none }
+    .profile-link:hover { background: var(--mint); color: #09131b }
+    .profile-link:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px }
+    footer { border-top: 1px solid #b2d8de40; padding-top: 1.1rem; color: #b6c8cf }
+    @media (max-width: 500px) { .page { gap: 3rem } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="night" x2="0" y2="1"><stop stop-color="#081326"/><stop offset="1" stop-color="#204455"/></linearGradient>
+        <linearGradient id="light"><stop stop-color="#69dcb9" stop-opacity="0"/><stop offset=".54" stop-color="#69dcb9" stop-opacity=".85"/><stop offset="1" stop-color="#8ec9e9" stop-opacity=".09"/></linearGradient>
+        <linearGradient id="fade"><stop stop-color="#09131b" stop-opacity=".9"/><stop offset="1" stop-color="#09131b" stop-opacity="0"/></linearGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+        <pattern id="stars" width="211" height="139" patternUnits="userSpaceOnUse"><g fill="#e1fff6"><circle cx="23" cy="29" r="1" opacity=".6"/><circle cx="167" cy="20" r=".75" opacity=".7"/><circle cx="91" cy="82" r="1.2" opacity=".45"/><circle cx="199" cy="117" r=".8" opacity=".4"/><circle cx="43" cy="126" r=".7" opacity=".5"/></g></pattern>
+      </defs>
+      <rect width="1440" height="900" fill="url(#night)"/>
+      <rect width="1440" height="630" fill="url(#stars)" opacity=".72"/>
+      <path d="M470 426C724 105 932 369 1490 80" fill="none" stroke="url(#light)" stroke-width="92" filter="url(#blur)"/>
+      <path d="M0 688 164 566 245 619 469 507 625 639 782 592 965 667 1132 498 1263 567 1440 461V900H0Z" fill="#263e53"/>
+      <path d="M0 767 186 650 328 717 522 632 673 753 850 687 1007 749 1164 630 1301 710 1440 625V900H0Z" fill="#152735"/>
+      <path d="M0 830 166 746 329 775 520 761 658 805 895 763 1073 834 1261 760 1440 800V900H0Z" fill="#0b1821"/>
+      <rect width="1440" height="900" fill="url(#fade)"/>
+    </svg>
+    <header class="brand"><span class="mark" aria-hidden="true">TR</span> Tobias Remmers</header>
+    <main>
+      <p class="eyebrow">Game producer / Product leader</p>
+      <h1>Tobias<br><em>Remmers</em></h1>
+      <p class="subtitle">I’m putting together a selection of my work in game production. The full portfolio is coming soon.</p>
+      <a class="profile-link" href="https://www.linkedin.com/in/tobias-remmers/">LinkedIn <span aria-hidden="true">↗</span></a>
+    </main>
+    <footer>Portfolio under construction</footer>
+  </div>
+</body>
+</html>
