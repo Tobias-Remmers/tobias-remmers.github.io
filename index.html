@@ -107,7 +107,7 @@
     <p>Open to senior production and director roles in Stockholm or remote from Sweden.</p>
     <a href="mailto:contact@tobiasremmers.com">contact@tobiasremmers.com ↗</a>
     <a href="https://www.linkedin.com/in/tobias-remmers/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a href="assets/tobias-remmers-cv.pdf" download>Download CV (PDF)</a>
+    <a href="/assets/tobias-remmers-cv.pdf" download>Download CV (PDF)</a>
   </div>
 </section><footer>© Tobias Remmers<a href="#top">Back to top ↑</a></footer></main>
 <dialog aria-labelledby="title">
@@ -158,10 +158,10 @@ const stories=[
   'Watching on Twitch as players shared clues and worked through the puzzles together in real time is one of my favourite PAYDAY 2 memories. I felt really connected to the community in that moment.'
 ]];
 const storyCovers = {
-  'PUBG × PAYDAY': {src:'assets/pubg-payday-thumb.jpg', alt:'PUBG × PAYDAY', width:1920, height:1080},
-  'Special Operations': {src:'assets/special-operations.jpg', alt:'', width:700, height:1017, crop:true},
-  'PAYDAY 3': {src:'assets/payday3-first-world-bank.jpg', alt:'PAYDAY 3: First World Bank', width:1920, height:1080},
-  'PAYDAY 2': {src:'assets/payday2-secret-ending.jpg', alt:'PAYDAY 2: Secret Ending', width:1280, height:720}
+  'PUBG × PAYDAY': {src:'/assets/pubg-payday-thumb.jpg', alt:'PUBG × PAYDAY', width:1920, height:1080},
+  'Special Operations': {src:'/assets/special-operations.jpg', alt:'', width:700, height:1017, crop:true},
+  'PAYDAY 3': {src:'/assets/payday3-first-world-bank.jpg', alt:'PAYDAY 3: First World Bank', width:1920, height:1080},
+  'PAYDAY 2': {src:'/assets/payday2-secret-ending.jpg', alt:'PAYDAY 2: Secret Ending', width:1280, height:720}
 };
 const storyLinks = {
   'PUBG × PAYDAY': [
@@ -178,33 +178,92 @@ const storyLinks = {
     {label:'Read the Rock Paper Shotgun coverage', href:'https://www.rockpapershotgun.com/after-five-years-players-have-reached-payday-2s-secret-ending'}
   ]
 };
-const dlg=document.querySelector('dialog');
-const dialogLinks=dlg.querySelector('.story-links');
-stories.forEach(([project,role,name,...body])=>{
-const thumbnail = storyCovers[project];
-const coverClass = thumbnail ? 'art' + (thumbnail.crop ? ' photo-cover' : '') : 'art text-cover';
-const coverImage = thumbnail ? `<img src="${thumbnail.src}" width="${thumbnail.width}" height="${thumbnail.height}" alt="${thumbnail.alt}" loading="lazy">` : '';
-const coverLabel = !thumbnail || thumbnail.crop ? '<b>'+project+'</b>' : '';
-let b=document.createElement('button');b.innerHTML='<div class="'+coverClass+'">'+coverImage+coverLabel+'<span>↗</span></div><small>'+role+'</small><h3>'+name+'</h3>';
-b.onclick=()=>{
-  dlg.querySelector('small').textContent=project;
-  dlg.querySelector('h2').textContent=name;
-  dlg.querySelector('article').innerHTML=body.map(t=>'<p>'+t+'</p>').join('');
+const storyRoutes = new Map([
+  ['PUBG × PAYDAY', 'pubg-payday'],
+  ['Special Operations', 'special-operations'],
+  ['PAYDAY 3', 'first-world-bank'],
+  ['PAYDAY 2', 'payday-2-secret-ending']
+]);
+const storyBySlug = new Map(stories.map(story => [storyRoutes.get(story[0]), story]));
+const storyButtons = new Map();
+const dlg = document.querySelector('dialog');
+const dialogLinks = dlg.querySelector('.story-links');
+let activeStory = null;
+const storyPath = slug => '/stories/' + slug + '/';
+
+function storyURL(path) {
+  const url = new URL(location.href);
+  url.pathname = path;
+  url.searchParams.delete('story');
+  return url.pathname + url.search + url.hash;
+}
+
+function renderStory(slug) {
+  if (!storyBySlug.has(slug)) return;
+  const [project,role,name,...body] = storyBySlug.get(slug);
+  dlg.querySelector('small').textContent = project;
+  dlg.querySelector('h2').textContent = name;
+  dlg.querySelector('article').innerHTML = body.map(t => '<p>' + t + '</p>').join('');
   dialogLinks.replaceChildren();
   for (const {label,href} of storyLinks[project] ?? []) {
-    const link=document.createElement('a');
-    link.href=href;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.textContent=label+' ↗';
-    link.setAttribute('aria-label',label+' (opens in a new tab)');
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label + ' ↗';
+    link.setAttribute('aria-label', label + ' (opens in a new tab)');
     dialogLinks.append(link);
   }
-  dlg.showModal();
-  dlg.scrollTop=0;
-};
-document.querySelector('.grid').append(b)});
-dlg.onclick=e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dlg.close()}
+  activeStory = slug;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+
+function syncStory() {
+  const slug = location.pathname.match(/^\/stories\/([a-z0-9-]+)\/$/)?.[1];
+  if (storyBySlug.has(slug)) {
+    if (slug !== activeStory || !dlg.open) renderStory(slug);
+  } else if (activeStory) {
+    const previous = activeStory;
+    activeStory = null;
+    if (dlg.open) dlg.close();
+    storyButtons.get(previous)?.focus({preventScroll:true});
+  }
+}
+
+stories.forEach(([project,role,name])=>{
+  const slug = storyRoutes.get(project);
+  const thumbnail = storyCovers[project];
+  const coverClass = thumbnail ? 'art' + (thumbnail.crop ? ' photo-cover' : '') : 'art text-cover';
+  const coverImage = thumbnail ? `<img src="${thumbnail.src}" width="${thumbnail.width}" height="${thumbnail.height}" alt="${thumbnail.alt}" loading="lazy">` : '';
+  const coverLabel = !thumbnail || thumbnail.crop ? '<b>'+project+'</b>' : '';
+  const button = document.createElement('button');
+  button.innerHTML = '<div class="'+coverClass+'">'+coverImage+coverLabel+'<span>↗</span></div><small>'+role+'</small><h3>'+name+'</h3>';
+  button.onclick = () => {
+    history.pushState({portfolioStory:true}, '', storyURL(storyPath(slug)));
+    renderStory(slug);
+  };
+  document.querySelector('.grid').append(button);
+  storyButtons.set(slug, button);
+});
+
+dlg.addEventListener('close', () => {
+  if (!activeStory || dlg.open) return;
+  if (history.state?.portfolioStory) {
+    history.back();
+  } else {
+    history.replaceState(null, '', storyURL('/'));
+    syncStory();
+  }
+});
+dlg.onclick = e => { if (e.target === dlg && e.clientX < dlg.getBoundingClientRect().left) dlg.close(); };
+window.addEventListener('popstate', syncStory);
+
+const linkedStory = new URLSearchParams(location.search).get('story');
+if (storyBySlug.has(linkedStory)) {
+  history.replaceState(null, '', storyURL(storyPath(linkedStory)));
+}
+syncStory();
 </script>
 <!-- Cloudflare Web Analytics -->
 <script>
@@ -234,7 +293,7 @@ dlg.onclick=e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dl
     if (saved) {
       params.delete('analytics');
       const query = params.toString();
-      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
     }
   }
 
