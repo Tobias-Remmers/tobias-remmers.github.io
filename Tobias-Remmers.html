@@ -1,9 +1,17 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tobias Remmers • Game Producer</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}body{margin:0;background:#09131b;color:#f5f6ef;font:16px/1.55 Arial,sans-serif;--a:#91e6cc;--l:#ffffff26}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none;border:none;text-align:left;padding:0}a:hover,button:hover{color:var(--a)}.wrap{width:min(1160px,88%);margin:auto}header{position:relative;isolation:isolate;overflow:hidden;background:#11263d}canvas,.fade{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.fade{background:linear-gradient(90deg,#061321ef,transparent 76%),linear-gradient(transparent 62%,#09131b)}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:22px}nav{height:88px;border-bottom:1px solid var(--l);font-size:14px}nav a:first-child{margin-right:auto;display:flex;align-items:center;gap:12px;font-weight:bold}.logo{width:37px;color:var(--a)}.label,small{font:12px/1.6 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.55px;color:var(--a);font-weight:bold}.hero{padding:clamp(72px,8vw,130px) 0 106px}h1,h2,h3,p{margin:0}h1{font-size:clamp(65px,8.8vw,132px);line-height:.91;letter-spacing:-.078em;margin:24px 0 31px}h1 i{font:italic 1.03em/.91 Georgia;letter-spacing:-.066em}.cta{display:inline-flex;align-items:center;gap:26px;background:var(--a);color:#082122;border-radius:40px;padding:13px 22px;font-size:15px;font-weight:bold}.cta:hover{background:white;color:#082122}.loc{float:right;color:#c1d5e0;margin-top:51px;font-size:11px}section{padding:62px 0}h2{font-size:clamp(36px,4vw,58px);letter-spacing:-.055em;line-height:1.12}h3{font-size:25px;letter-spacing:-.04em;line-height:1.25}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}.art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.6;border-radius:9px;margin-bottom:20px}.art svg{width:100%;height:100%;transition:.45s}.grid button:hover svg{transform:scale(1.055)}.art b{position:absolute;bottom:15px;left:20px;font-size:clamp(20px,2.1vw,34px);letter-spacing:-.05em;color:white;text-shadow:0 2px 12px #000}.art span{position:absolute;right:16px;top:15px;border:1px solid #fff9;border-radius:50%;width:36px;text-align:center;line-height:34px;color:white;background:#09131b55}.grid h3{margin-top:7px;max-width:96%;min-height:2.5em}.grid small{font-size:11px}.intro,#about,.contact{display:grid;grid-template-columns:1fr 1.6fr;gap:6%}#about,.contact{border-top:1px solid var(--l);margin-top:38px}.intro{border-bottom:1px solid var(--l)}.intro p{max-width:62ch;color:#dbe8eb;font-size:clamp(17px,1.4vw,19px);text-wrap:pretty}.intro p+p{margin-top:1em}.bio{font:clamp(16px,2.1vw,27px)/1.4 Georgia;color:#dbe8eb;margin-bottom:26px;max-inline-size:26em;text-wrap:balance}details{border-top:1px solid var(--l);padding:19px 0}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;color:var(--a)}details[open] summary:after{content:'−'}summary small{display:inline-block;width:29%;font-size:11px}details p,dialog p,.contact p{margin:13px 0;color:#bdcbd3}.contact a{display:inline-block;margin:10px 24px 8px 0;color:var(--a);border-bottom:1px solid}footer{border-top:1px solid var(--l);padding:25px 0 40px;color:#a6bbc4;font-size:13px}dialog{background:#101f2a;color:inherit;width:min(600px,94%);border:1px solid var(--l);border-radius:16px;padding:clamp(22px,4vw,48px)}dialog::backdrop{background:#03090ee8}dialog h2{margin:22px 0;font-size:38px}dialog p{font-size:17px}dialog button{font-size:30px}body:has(dialog[open]){overflow:hidden}
-@media(max-width:760px){.grid,.intro,#about,.contact{grid-template-columns:1fr;gap:32px}.bio{font-size:22px}.grid h3{min-height:0}.hero{padding:84px 0 96px}.loc,nav strong,.row>small.hint{display:none}nav{gap:17px;height:70px}.fade{background:linear-gradient(90deg,#071525c9,transparent),linear-gradient(transparent 25%,#09131b 99%)}.label{font-size:10px}section{padding:36px 0}summary small{display:block;width:auto}.contact,#about{margin-top:15px}.art b{font-size:29px}h1{font-size:clamp(58px,15vw,86px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art svg{transition:none}}
+@media(max-width:760px){.grid,.intro,#about,.contact{grid-template-columns:1fr;gap:32px}.bio{font-size:22px}.grid h3{min-height:0}.hero{padding:84px 0 96px}.loc,nav strong{display:none}nav{gap:17px;height:70px}.fade{background:linear-gradient(90deg,#071525c9,transparent),linear-gradient(transparent 25%,#09131b 99%)}.label{font-size:10px}section{padding:36px 0}summary small{display:block;width:auto}.contact,#about{margin-top:15px}.art b{font-size:29px}h1{font-size:clamp(58px,15vw,86px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art svg{transition:none}}
+.work-subtitle{display:block;margin-top:8px}
 .art img{display:block;width:100%;height:100%;object-fit:contain;background:#101f2a}
 .story-links:not(:empty){display:grid;justify-items:start;gap:.5rem;margin:24px 0 13px}.story-links a{color:var(--a);text-decoration:underline;text-underline-offset:.2em}.story-links a:hover{color:#fff}
+.projects{border-top:1px solid var(--l);margin-top:38px}
+.project-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.project-groups ul{margin:12px 0 0;padding-left:1.15em;color:#dbe8eb}
+.project-groups li+li{margin-top:6px}
+.project-groups li::marker{color:var(--a)}
+.project-note{margin-top:24px;color:#bdcbd3;font-size:13px}
+@media(max-width:760px){.projects{margin-top:15px}.project-groups{grid-template-columns:1fr;gap:26px;margin-top:24px}}
 </style>
 <header id="top"><canvas width="1800" height="920" aria-hidden="true"></canvas><div class="fade"></div><div class="wrap"><nav><a href="#top" aria-label="Tobias Remmers home"><svg class="logo" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M1 4H21M11 4V30M19 30V14H31A5 5 0 0 0 31 4H26M26 14L39 30"/></svg><strong>Tobias Remmers</strong></a><a href="#who-am-i">About</a><a href="#work">Work</a><a href="#contact">Contact ↗</a></nav>
 <div class="hero"><small class="label">Game producer &nbsp; / &nbsp; Product leader</small><h1>Tobias<br><i>Remmers</i></h1><a class="cta" href="#work">Explore my work <span>↓</span></a><small class="loc">Stockholm, Sweden &nbsp; · &nbsp; 59°20′ N</small></div></div></header>
@@ -17,7 +25,11 @@
     <p>In my spare time, I’m making my own game. It’s still a work in progress, and it’s been humbling to see how often I have to challenge my own ideas.</p>
   </div>
 </section>
-<section id="work"><div class="row"><h2>Production stories</h2><small class="hint">Selected Work</small></div><div class="grid"></div></section>
+<section id="work">
+  <h2>Production stories</h2>
+  <small class="work-subtitle">Selected Work</small>
+  <div class="grid"></div>
+</section>
 <section id="about"><h2>2013 - Present</h2><div><p class="bio">I’ve spent 14 years in game development, nine of them in production. I’ve led teams small enough to fit around one table, as well as an entire&nbsp;department.</p>
 <details open>
   <summary><small>2026 — Present</small>Franchise Director</summary>
@@ -45,6 +57,44 @@
   <p>I started as a QA intern on Brothers: A Tale of Two Sons, then moved on to PAYDAY 2, where I set up a process for bringing community bug reports into QA. The team used that process throughout PAYDAY 2’s development.</p>
   <p>As I took on more responsibility in QA, my focus shifted from functional testing to how players experienced the game. I also learned how the development team worked and how its different disciplines collaborated.</p>
 </details></div></section>
+<section class="projects" id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Selected projects</h2>
+  <div class="project-groups">
+    <div>
+      <h3>Franchise Direction</h3>
+      <ul>
+        <li>Dirty Money (Roblox)</li>
+        <li>PAYDAY TV Series</li>
+        <li>Heist Escape (UEFN)</li>
+        <li>PAYDAY: Aces High (Meta)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Production</h3>
+      <ul>
+        <li>PAYDAY 2</li>
+        <li>PAYDAY 3</li>
+        <li>OVERKILL’s The Walking Dead</li>
+        <li>PAYDAY: CrimeWar (Mobile)</li>
+        <li>PAYDAY 2 End Films</li>
+        <li>Ringwalker (LBE)</li>
+        <li>PAYDAY: The VR Heist (LBE)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Quality Assurance</h3>
+      <ul>
+        <li>Brothers: A Tale of Two Sons</li>
+        <li>PAYDAY 2</li>
+        <li>Antisphere</li>
+        <li>RAID: World War II</li>
+        <li>Dead by Daylight</li>
+        <li>John Wick Chronicles (LBE)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="project-note">LBE stands for location-based entertainment.</p>
+</section>
 <section class="contact" id="contact">
   <h2>Let’s talk.</h2>
   <div>
