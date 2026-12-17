@@ -206,5 +206,45 @@ b.onclick=()=>{
 document.querySelector('.grid').append(b)});
 dlg.onclick=e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dlg.close()}
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "16942364aecd40d7bffa06baf28771e5"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics -->
+<script>
+(() => {
+  const key = 'portfolio.analytics.disabled';
+  const params = new URLSearchParams(location.search);
+  const setting = params.get('analytics');
+  const action = setting === 'off' || setting === 'on' ? setting : '';
+  let disabled = action === 'off';
+  let saved = true;
+
+  try {
+    if (action === 'off') localStorage.setItem(key, '1');
+    if (action === 'on') localStorage.removeItem(key);
+    if (!action) disabled = localStorage.getItem(key) === '1';
+  } catch {
+    saved = false;
+  }
+
+  if (action) {
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.textContent = saved
+      ? (disabled ? 'Analytics disabled in this browser.' : 'Analytics enabled in this browser.')
+      : (disabled ? 'Analytics disabled on this visit only. This browser could not save the setting.' : 'Analytics enabled on this visit only. This browser could not save the setting.');
+    document.querySelector('footer').before(status);
+    if (saved) {
+      params.delete('analytics');
+      const query = params.toString();
+      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+    }
+  }
+
+  if (disabled) return;
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.setAttribute('data-cf-beacon', "{\"token\": \"16942364aecd40d7bffa06baf28771e5\"}");
+  document.head.append(beacon);
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
 </html>
