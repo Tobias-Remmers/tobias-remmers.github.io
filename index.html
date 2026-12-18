@@ -18,9 +18,17 @@
 .project-groups li::marker{color:var(--a)}
 .project-note{margin-top:24px;color:#bdcbd3;font-size:13px}
 @media(max-width:760px){.projects{margin-top:15px}.project-groups{grid-template-columns:1fr;gap:26px;margin-top:24px}}
+.hero-actions{display:inline-flex;flex-wrap:wrap;gap:12px;max-width:100%;vertical-align:top}
+.cta-secondary{background:transparent;color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.cta-secondary:hover{background:#ffffff16;color:#fff;box-shadow:inset 0 0 0 1px #fff}
 </style>
 <header id="top"><canvas width="1800" height="920" aria-hidden="true"></canvas><div class="fade"></div><div class="wrap"><nav><a href="#top" aria-label="Tobias Remmers home"><svg class="logo" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M1 4H21M11 4V30M19 30V14H31A5 5 0 0 0 31 4H26M26 14L39 30"/></svg><strong>Tobias Remmers</strong></a><a href="#who-am-i">About</a><a href="#work">Work</a><a href="#contact">Contact ↗</a></nav>
-<div class="hero"><small class="label">Game producer &nbsp; / &nbsp; Product leader</small><h1>Tobias<br><i>Remmers</i></h1><a class="cta" href="#work">Explore my work <span>↓</span></a><small class="loc">Stockholm, Sweden &nbsp; · &nbsp; 59°20′ N</small></div></div></header>
+<div class="hero"><small class="label">Game producer &nbsp; / &nbsp; Product leader</small><h1>Tobias<br><i>Remmers</i></h1>
+  <div class="hero-actions">
+    <a class="cta" href="#work">Explore my work <span>↓</span></a>
+    <a class="cta cta-secondary" href="/assets/tobias-remmers-cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+  </div>
+  <small class="loc">Stockholm, Sweden &nbsp; · &nbsp; 59°20′ N</small></div></div></header>
 <main class="wrap">
 <section class="intro" id="who-am-i" aria-labelledby="who-am-i-heading">
   <h2 id="who-am-i-heading">Who am I?</h2>
