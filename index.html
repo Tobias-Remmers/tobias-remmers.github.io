@@ -194,6 +194,13 @@ const storyRoutes = new Map([
 ]);
 const storyBySlug = new Map(stories.map(story => [storyRoutes.get(story[0]), story]));
 const storyButtons = new Map();
+const localFile = location.protocol === 'file:';
+const assetURL = path => localFile ? new URL('.' + path, location.href).href : path;
+if (localFile) {
+  for (const link of document.querySelectorAll('a[href^="/assets/"]')) {
+    link.href = assetURL(link.getAttribute('href'));
+  }
+}
 const dlg = document.querySelector('dialog');
 const dialogLinks = dlg.querySelector('.story-links');
 let activeStory = null;
@@ -243,12 +250,12 @@ stories.forEach(([project,role,name])=>{
   const slug = storyRoutes.get(project);
   const thumbnail = storyCovers[project];
   const coverClass = thumbnail ? 'art' + (thumbnail.crop ? ' photo-cover' : '') : 'art text-cover';
-  const coverImage = thumbnail ? `<img src="${thumbnail.src}" width="${thumbnail.width}" height="${thumbnail.height}" alt="${thumbnail.alt}" loading="lazy">` : '';
+  const coverImage = thumbnail ? `<img src="${assetURL(thumbnail.src)}" width="${thumbnail.width}" height="${thumbnail.height}" alt="${thumbnail.alt}" loading="lazy">` : '';
   const coverLabel = !thumbnail || thumbnail.crop ? '<b>'+project+'</b>' : '';
   const button = document.createElement('button');
   button.innerHTML = '<div class="'+coverClass+'">'+coverImage+coverLabel+'<span>↗</span></div><small>'+role+'</small><h3>'+name+'</h3>';
   button.onclick = () => {
-    history.pushState({portfolioStory:true}, '', storyURL(storyPath(slug)));
+    if (!localFile) history.pushState({portfolioStory:true}, '', storyURL(storyPath(slug)));
     renderStory(slug);
   };
   document.querySelector('.grid').append(button);
@@ -257,7 +264,9 @@ stories.forEach(([project,role,name])=>{
 
 dlg.addEventListener('close', () => {
   if (!activeStory || dlg.open) return;
-  if (history.state?.portfolioStory) {
+  if (localFile) {
+    syncStory();
+  } else if (history.state?.portfolioStory) {
     history.back();
   } else {
     history.replaceState(null, '', storyURL('/'));
@@ -268,10 +277,12 @@ dlg.onclick = e => { if (e.target === dlg && e.clientX < dlg.getBoundingClientRe
 window.addEventListener('popstate', syncStory);
 
 const linkedStory = new URLSearchParams(location.search).get('story');
-if (storyBySlug.has(linkedStory)) {
-  history.replaceState(null, '', storyURL(storyPath(linkedStory)));
+if (localFile) {
+  if (storyBySlug.has(linkedStory)) renderStory(linkedStory);
+} else {
+  if (storyBySlug.has(linkedStory)) history.replaceState(null, '', storyURL(storyPath(linkedStory)));
+  syncStory();
 }
-syncStory();
 </script>
 <!-- Cloudflare Web Analytics -->
 <script>
