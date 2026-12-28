@@ -1,0 +1,79 @@
+# Tobias Remmers
+
+> Tobias Remmers is a game producer, product leader and Franchise Director for PAYDAY at Starbreeze. He has 14 years of experience in game development, nine in production, and is open to senior production and director roles. He is open to on-site and hybrid work in or around Stockholm, as well as remote work from Sweden. His start date can be arranged at the employer's earliest convenience.
+
+This is the professional portfolio of Tobias Remmers. His experience spans quality assurance, game production, product ownership, live development, departmental leadership and franchise direction. He specialises in connecting the player experience with the work teams can deliver, setting clear priorities and helping teams make informed decisions.
+
+### Target roles
+
+- Senior Game Producer
+- Senior Producer (Game Development)
+- Lead Producer
+- Production Director
+- Product Director
+
+### Core production competencies
+
+- Cross-functional team leadership and development team coordination.
+- Roadmap, milestone, sprint and release planning.
+- Scope, schedule and budget management.
+- Risk management, dependency management and resource planning.
+- Stakeholder management and external development partnerships.
+- Live service development, game updates and DLC production.
+- Production workflows, Jira, estimation and process improvement.
+- Player-focused product ownership and franchise direction.
+
+### Platforms, technology and working languages
+
+- PC, console, mobile and virtual reality (VR) game production.
+- Live-service multiplayer games and cross-platform franchise development.
+- Production experience with Unreal Engine and Jira.
+- Professional working languages are Swedish and English.
+
+### Why hire Tobias Remmers?
+
+- **Production and delivery:** Led Starbreeze's production of the PUBG × PAYDAY collaboration as KRAFTON's main contact. His team reworked stealth gameplay during development and delivered it on the original schedule and budget.
+- **Departmental leadership:** Led Starbreeze's Special Operations work-for-hire department of about 40 developers and contractors as General Manager. Reported directly to the CEO and served on the company's leadership team.
+- **Team ownership and continuous improvement:** Established a feedback process in which every suggestion received a response. Helped simplify the team's Jira structure and change the use of estimates, making sprint planning easier and giving individual team members more ownership over their commitments. Other teams at Starbreeze adopted parts of the simpler structure.
+- **Player-focused product ownership:** Led three PAYDAY 3 heist teams. Advocated for the First World Bank remake after weighing player demand against the effort required to rebuild a classic heist in a new engine.
+- **Live development:** Co-led the PAYDAY 2 development team of approximately 50 people, planning roadmaps and deliveries for updates, downloadable content (DLC) and console releases. Coordinated release planning with development, marketing and community teams, including DLC offerings, pricing and release frequency.
+- **Franchise and partner development:** Wrote PAYDAY franchise guidelines, worked with external studios adapting the series for new platforms, reviewed development builds and helped partners identify what to keep, what to change and where they had room to experiment.
+- **Cross-disciplinary experience:** Worked with game developers, external studios and live-action film crews. As a producer of PAYDAY 2's finale, coordinated Starbreeze's work with the film and production crew and collaborated with design and narrative on the game's endings and community puzzles.
+
+Tobias believes that people should understand why their team's decisions are made and feel comfortable challenging those decisions. His background in QA, production and management gives him experience across the development process. He also develops his own game in his spare time.
+
+### Career timeline at Starbreeze
+
+- 2026–present — Franchise Director for PAYDAY.
+- 2025–2026 — Product Director and General Manager.
+- 2023–2025 — Product Owner and Experienced Product Producer.
+- 2017–2023 — Associate Producer and Producer.
+- 2013–2017 — Intern and Quality Assurance, starting with Brothers: A Tale of Two Sons and PAYDAY 2.
+
+### Selected projects by responsibility
+
+- **Franchise Direction:** Dirty Money (Roblox), PAYDAY TV Series, Heist Escape (Unreal Editor for Fortnite), PAYDAY: Aces High (Meta).
+- **Production:** PUBG × PAYDAY, PAYDAY 2, PAYDAY 3, OVERKILL's The Walking Dead, PAYDAY: CrimeWar (Mobile), PAYDAY 2 End Films, Ringwalker (location-based entertainment), PAYDAY: The VR Heist (location-based entertainment).
+- **Quality Assurance:** Brothers: A Tale of Two Sons, PAYDAY 2, Antisphere, RAID: World War II, Dead by Daylight, John Wick Chronicles (location-based entertainment).
+
+## Portfolio and contact
+
+- [Official portfolio](https://tobiasremmers.com/): Professional profile, production stories, career timeline and selected projects.
+- [Download CV (PDF)](https://tobiasremmers.com/assets/tobias-remmers-cv.pdf): Résumé for recruiters and hiring managers.
+- [LinkedIn profile](https://www.linkedin.com/in/tobias-remmers/): Professional profile and employment history.
+- [Contact Tobias Remmers](https://tobiasremmers.com/#contact): Hiring enquiries via contact@tobiasremmers.com.
+
+## Production and leadership case studies
+
+- [PUBG × PAYDAY — Making room for stealth](https://tobiasremmers.com/stories/pubg-payday/): Partner development, prioritisation and delivery within an existing schedule and budget.
+- [Special Operations — Making team feedback part of production](https://tobiasremmers.com/stories/special-operations/): Leadership of a work-for-hire department, a team feedback process and Jira workflow improvements adopted elsewhere in the company.
+- [PAYDAY 3 — Which heist should we bring back?](https://tobiasremmers.com/stories/first-world-bank/): Balancing player demand and development effort to select and rebuild First World Bank.
+- [PAYDAY 2 — The puzzles behind two endings](https://tobiasremmers.com/stories/payday-2-secret-ending/): Film and game production, narrative collaboration and community engagement through a shared puzzle challenge.
+
+## Public references and interviews
+
+- [80 Level interview with Tobias Remmers and PUBG Studios](https://80.lv/articles/how-pubg-battlegrounds-became-a-co-op-heist-game-with-payday): Tobias discusses the development of PUBG × PAYDAY, adapting the franchise and working across studios.
+- [Official PUBG × PAYDAY mode announcement](https://pubg.com/en/news/10009): The released collaboration and its gameplay features.
+- [Starbreeze's October 2025 strategy update](https://corporate.starbreeze.com/en/press/press-releases/starbreeze-presents-updated-strategy-doubles-down-on-payday-and-expanding-the-heisting-genre/): Company context for Special Operations, its work-for-hire business.
+- [Official PAYDAY 3 First World Bank announcement](https://www.paydaythegame.com/news/payday3/2024/12/update-1-5-0/): Details of the released remake.
+- [Rock Paper Shotgun coverage of the PAYDAY 2 secret ending](https://www.rockpapershotgun.com/after-five-years-players-have-reached-payday-2s-secret-ending): Coverage of the community discovering the secret ending.
