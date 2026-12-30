@@ -43,7 +43,7 @@ function storyCard([project, role, title]) {
   const image = cover ? `<img src="${escapeHtml(cover.src)}" width="${cover.width}" height="${cover.height}" alt="${escapeHtml(cover.alt)}" loading="lazy">` : '';
   const coverTitle = !cover || cover.crop ? `<b>${escapeHtml(project)}</b>` : '';
   return `    <a class="story-card" href="/stories/${slug}/" data-story="${slug}">
-      <div class="art${coverClass}">${image}${coverTitle}<span aria-hidden="true">↗</span></div>
+      <div class="art${coverClass}">${image}${coverTitle}</div>
       <small>${escapeHtml(role)}</small>
       <h3>${escapeHtml(title)}</h3>
     </a>`;
